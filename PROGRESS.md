@@ -8,8 +8,9 @@
 | 2. Perancangan sistem | Arsitektur awal, rute, dan hak akses telah dipetakan. |
 | 3. Inisialisasi proyek | Halaman awal dan konfigurasi dasar lolos pengujian lokal. |
 | 4. Desain database | Skema dan data dummy telah diuji. PHP berhasil membaca database lokal melalui MySQLi. Selesai diuji di lingkungan lokal. |
-| 5. Fondasi frontend | HTML dan CSS mobile-first katalog telah diuji di Laragon. Siap ditinjau sebelum Tahap 6. |
-| 6–15. Identifikasi meja hingga deployment | Belum dimulai. |
+| 5. Fondasi frontend | HTML dan CSS mobile-first katalog telah diuji di Laragon. |
+| 6. Identifikasi meja | Pembacaan URL, validasi meja, session, dan indikator katalog telah diuji. Pembuatan QR menjadi langkah berikutnya. |
+| 7–15. Pengelolaan menu hingga deployment | Belum dimulai. |
 
 ## Keputusan teknis
 
@@ -24,9 +25,11 @@
 - Admin mengatur penerimaan pesanan secara manual melalui status `outlet.is_menerima_pesanan`. Status awal adalah tutup. Rancangan ini menggantikan pengaturan buka-tutup otomatis di PRD dan SRS.
 - Saat outlet tutup, katalog tetap dapat dilihat. PHP akan memeriksa status outlet pada saat checkout dikirim. Pesanan yang sudah masuk tetap dapat ditangani kasir.
 
+- QR meja tidak valid menampilkan peringatan untuk memindai ulang. Meja sah yang sudah ada pada session tetap dipertahankan.
+
 ## File pada langkah ini
 
-- `public/index.php` menampilkan struktur katalog HTML, nama outlet dari konfigurasi, dan data contoh untuk dua kategori.
+- `public/index.php` menampilkan katalog contoh dan mengatur konteks Dine-in dari URL QR yang divalidasi ke MySQL.
 - `config/app.php` mengembalikan pengaturan dasar aplikasi.
 - `PROGRESS.md` mencatat kemajuan dan hasil pengujian.
 - Konfigurasi Apache Laragon `qr-ordering.test.conf` diarahkan ke folder publik proyek.
@@ -83,6 +86,8 @@
 
 - CSS katalog termuat dengan HTTP 200. Chrome desktop dengan emulasi viewport 360, 390, dan 430 piksel serta viewport desktop 1024 piksel menampilkan kartu satu kolom tanpa gulir horizontal pada halaman. Tautan kategori memiliki tinggi 44 piksel. Navigasi dapat digeser saat kategori melebihi lebar layar.
 
+- Uji HTTP Laragon membuktikan Meja 4 tampil dan bertahan dengan cookie session, termasuk saat membuka katalog tanpa parameter. Meja 5 nonaktif, nomor 777, serta input kosong, nol, teks dan array ditolak dengan peringatan. QR tidak valid tidak mengganti konteks meja yang sebelumnya sah.
+
 ## Langkah berikutnya
 
-- Tinjau fondasi katalog, lalu rencanakan identifikasi meja melalui parameter URL pada Tahap 6.
+- Rencanakan pembuatan QR per meja dari alamat publik terkonfigurasi. Hubungkan reset konteks meja saat keranjang dikosongkan atau transaksi selesai pada tahap terkait.
