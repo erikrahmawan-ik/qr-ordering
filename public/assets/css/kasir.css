@@ -1,0 +1,189 @@
+.pemberitahuan-kasir button {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--warna-garis);
+    border-radius: 0.625rem;
+    background: var(--warna-kartu);
+    color: var(--warna-aksen);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.kepala-antrean-kasir h3 {
+    margin: 0;
+    font-size: 1.18rem;
+}
+
+.grid-antrean-kasir {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.kepala-antrean-kasir {
+    margin-block: 1.25rem 0.6rem;
+}
+
+.pesan-antrean-kasir p:not(:empty) {
+    margin: 0 0 0.65rem;
+}
+
+.pesan-antrean-kasir a:not([hidden]) {
+    display: inline-block;
+    margin-bottom: 0.7rem;
+    color: var(--warna-aksen);
+}
+
+.kartu-pesanan-kasir {
+    gap: 0.60rem;
+    padding: 1rem;
+    box-shadow: 0 0.35rem 1rem #50351a0b;
+    overflow-wrap: anywhere;
+}
+
+.kepala-kartu-kasir {
+    gap: 0.4rem 0.75rem;
+}
+
+.kepala-kartu-kasir h4 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.kartu-pesanan-kasir .nama-pemesan-kasir {
+    color: var(--warna-teks);
+    font-weight: 650;
+}
+
+.referensi-pesanan-kasir {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.65rem;
+    font-size: 0.82rem;
+}
+
+.kaki-kartu-kasir {
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--warna-garis);
+}
+
+.kartu-pesanan-kasir .tautan-staf,
+.aksi-pesanan-kasir .form-keranjang > button {
+    background: var(--warna-aksen);
+    color: white;
+}
+
+.kartu-pesanan-kasir .tautan-staf:hover,
+.aksi-pesanan-kasir .form-keranjang > button:hover {
+    background: #61301d;
+}
+
+.aksi-pesanan-kasir {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-block: 1rem;
+}
+
+@media (min-width: 42rem) {
+    .grid-antrean-kasir {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Struk pesanan */
+.struk-aksi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block: 1rem;
+}
+
+.struk-aksi button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--warna-aksen);
+    border-radius: 0.625rem;
+    background: var(--warna-aksen);
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.struk {
+    width: 100%;
+    max-width: 72mm;
+    margin: 1rem auto;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #111;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.struk-header {
+    text-align: center;
+}
+
+.struk-header h2,
+.struk-header p,
+.struk-item p {
+    margin: 0;
+}
+
+.struk-data,
+.struk-baris {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 0.5rem;
+}
+
+.struk-data dd {
+    margin: 0;
+    text-align: right;
+}
+
+.struk-item {
+    list-style: none;
+    padding: 0.5rem 0;
+    border-block: 1px dashed #555;
+}
+
+.struk-item li {
+    padding-block: 0.25rem;
+    break-inside: avoid;
+}
+
+@page struk {
+    margin: 4mm;
+}
+
+@media print {
+    .halaman-struk {
+        page: struk;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+    }
+
+    .halaman-struk .outlet-header,
+    .struk-aksi {
+        display: none;
+    }
+
+    .halaman-struk .catalog {
+        max-width: none;
+    }
+
+    .struk {
+        margin: 0 auto;
+        padding: 0;
+        border: 0;
+    }
+}

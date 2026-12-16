@@ -21,6 +21,7 @@ try {
     );
 
     mysqli_set_charset($conn, 'utf8mb4');
+    mysqli_query($conn, "SET time_zone = '+07:00'");
 
     return $conn;
 } catch (mysqli_sql_exception $error) {
