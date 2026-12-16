@@ -1,0 +1,173 @@
+.filter-menu-admin ul {
+    flex-wrap: wrap;
+}
+
+.filter-menu-admin a[aria-current="page"] {
+    background: var(--warna-aksen);
+    border-color: var(--warna-aksen);
+    color: white;
+}
+
+.baris-menu-admin {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+.baris-menu-admin > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    color: var(--warna-aksen);
+    font-weight: 650;
+}
+
+.baris-outlet-admin h3,
+.bagian-dasbor-admin h3 {
+    margin: 0;
+    font-size: 1.18rem;
+}
+
+.baris-outlet-admin .status-staf {
+    margin: 0.4rem 0 0;
+}
+
+.pesan-staf {
+    margin: 0.65rem 0 0;
+}
+
+.navigasi-dasbor-admin {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.bagian-dasbor-admin {
+    padding: 1rem;
+    border: 1px solid var(--warna-garis);
+    border-radius: 1rem;
+    background: var(--warna-kartu);
+}
+
+.bagian-dasbor-admin h3 {
+    margin-bottom: 0.55rem;
+}
+
+.bagian-dasbor-admin a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: 0.55rem;
+    color: var(--warna-aksen);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.bagian-dasbor-admin a::after {
+    flex: 0 0 0.4rem;
+    height: 0.4rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    content: "";
+    transform: rotate(45deg);
+}
+
+.bagian-dasbor-admin a:hover {
+    background: #f6ebde;
+}
+
+@media (min-width: 42rem) {
+    .navigasi-dasbor-admin {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* QR meja */
+.halaman-qr-meja,
+.halaman-qr-meja * {
+    box-sizing: border-box;
+}
+
+.halaman-qr-meja {
+    margin: 0;
+    padding: 1rem;
+    background: #f7f2ec;
+    color: #2d211b;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.aksi-qr-meja {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.aksi-qr-meja a,
+.aksi-qr-meja button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+.aksi-qr-meja a {
+    color: #793e27;
+}
+
+.aksi-qr-meja button {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid #793e27;
+    border-radius: 0.5rem;
+    background: #793e27;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.kartu-qr-meja {
+    max-width: 22rem;
+    margin-inline: auto;
+    padding: 1rem;
+    border: 1px solid #d7c9bd;
+    border-radius: 0.75rem;
+    background: white;
+    text-align: center;
+    break-inside: avoid;
+}
+
+.kartu-qr-meja h1,
+.kartu-qr-meja p {
+    margin: 0;
+}
+
+.kartu-qr-meja img {
+    display: block;
+    width: min(100%, 15rem);
+    height: auto;
+    margin: 0.5rem auto;
+}
+
+@media print {
+    .halaman-qr-meja {
+        padding: 0;
+        background: white;
+        color: black;
+    }
+
+    .aksi-qr-meja {
+        display: none;
+    }
+
+    .kartu-qr-meja {
+        width: 85mm;
+        max-width: 100%;
+        border: 1px solid #aaa;
+    }
+}
